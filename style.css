@@ -1,0 +1,22 @@
+:root { --bg:#f2f4f7; color-scheme:light; box-sizing:border-box; padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0); }
+@media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) { --bg:#111318; color-scheme:dark; } }
+:root[data-theme="dark"] { --bg:#111318; color-scheme:dark; }
+body { margin:0; padding:32px 16px; background:var(--bg); }
+.slider { position:relative; max-width:1200px; margin:0 auto; }
+.slides { display:grid; overflow:hidden; border-radius:10px; }
+.slide { grid-area:1/1; display:block; width:100%; height:auto; opacity:0; transition:opacity .6s; }
+.slide.active { opacity:1; }
+
+/* small dots, hidden until hover */
+.dots { position:absolute; left:50%; bottom:2px; transform:translateX(-50%); display:flex; padding:0 6px; border-radius:20px; background:rgba(0,0,0,.45); opacity:0; transition:opacity .25s; }
+.slider:hover .dots { opacity:1; }
+.slider:has(:focus-visible) .dots { opacity:1; } /* keyboard users only */
+.dots button { border:0; background:none; padding:6px 3px; cursor:pointer; }
+.dots button::after { content:""; display:block; width:6px; height:6px; border-radius:6px; background:rgba(255,255,255,.6); transition:width .25s; }
+.dots button.active::after { width:18px; background:#fff; }
+
+/* phones: no hover, so show dots under the banner to keep text visible */
+@media (max-width:700px), (hover:none) {
+  .dots { position:static; transform:none; width:max-content; margin:8px auto 0; opacity:1; }
+}
+@media (prefers-reduced-motion:reduce) { .slide, .dots, .dots button::after { transition:none; } }
