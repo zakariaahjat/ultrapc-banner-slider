@@ -76,7 +76,14 @@ class HeroSlider {
     this.root.addEventListener('pointerleave', (e) => {
       if (e.pointerType === 'mouse') this.release('hover');
     });
-    this.root.addEventListener('focusin', () => this.hold('focus'));
+
+    // A mouse/touch click should never leave autoplay stuck in a focus pause.
+    this.root.addEventListener('pointerdown', () => this.release('focus'));
+    // Pause for keyboard focus only — a mouse click on a dot must not stop autoplay.
+    this.root.addEventListener('focusin', () => {
+      const el = document.activeElement;
+      if (el && el.matches(':focus-visible')) this.hold('focus');
+    });
     this.root.addEventListener('focusout', (e) => {
       if (!this.root.contains(e.relatedTarget)) this.release('focus');
     });

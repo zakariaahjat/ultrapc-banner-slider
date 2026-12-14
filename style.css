@@ -223,7 +223,7 @@ body {
 .slider__nav--next { right: 14px; }
 
 .slider:hover .slider__nav,
-.slider:focus-within .slider__nav { opacity: 1; }
+.slider:has(:focus-visible) .slider__nav { opacity: 1; }
 
 .slider__nav:hover { background: rgba(9, 12, 17, .72); scale: 1.07; }
 
@@ -252,7 +252,7 @@ body {
 
 /* controls appear only while hovering the banner (always visible on touch) */
 .slider:hover .indicator,
-.slider:focus-within .indicator {
+.slider:has(:focus-visible) .indicator {
   opacity: 1;
   pointer-events: auto;
 }
