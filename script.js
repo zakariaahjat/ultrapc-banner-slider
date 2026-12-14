@@ -1,6 +1,5 @@
 /* =========================================================
-   UltraPC hero slider
-   Powers all three demos: fade, slide and zoom.
+   UltraPC hero slider — crossfade
    ========================================================= */
 
 class HeroSlider {
@@ -8,8 +7,6 @@ class HeroSlider {
     this.root = root;
     this.slides = [...root.querySelectorAll('.slide')];
     this.buttons = [...root.querySelectorAll('.indicator button')];
-    this.track = root.querySelector('.slider__track');
-    this.fill = root.querySelector('.indicator__fill');
     this.viewport = root.querySelector('.slider__viewport');
     this.total = this.slides.length;
     this.index = Math.max(0, this.slides.findIndex((s) => s.classList.contains('is-active')));
@@ -21,9 +18,6 @@ class HeroSlider {
     this.startedAt = 0;
     this.paused = false;
     this.holds = new Set();
-
-    // Keep the CSS progress animation in sync with the JS autoplay timing.
-    root.style.setProperty('--slide-interval', `${this.duration}ms`);
 
     this.hideInactiveSlides();
     this.bind();
@@ -69,7 +63,7 @@ class HeroSlider {
       startY = null;
     });
 
-    // Pause while the mouse is over the banner or focus is inside it.
+    // Pause while the mouse is over the banner.
     this.root.addEventListener('pointerenter', (e) => {
       if (e.pointerType === 'mouse') this.hold('hover');
     });
@@ -79,6 +73,7 @@ class HeroSlider {
 
     // A mouse/touch click should never leave autoplay stuck in a focus pause.
     this.root.addEventListener('pointerdown', () => this.release('focus'));
+
     // Pause for keyboard focus only — a mouse click on a dot must not stop autoplay.
     this.root.addEventListener('focusin', () => {
       const el = document.activeElement;
@@ -119,20 +114,7 @@ class HeroSlider {
     this.buttons[this.index].classList.add('is-active');
     this.buttons[this.index].setAttribute('aria-current', 'true');
 
-    if (this.root.dataset.transition === 'slide') {
-      this.track.style.transform = `translate3d(-${this.index * 100}%, 0, 0)`;
-    }
-
-    this.restartProgress();
     this.restartTimer();
-  }
-
-  restartProgress() {
-    if (!this.fill) return;
-    // Reflow trick so the line animation starts from zero on every change.
-    this.fill.style.animation = 'none';
-    void this.fill.offsetWidth;
-    this.fill.style.animation = '';
   }
 
   restartTimer() {
@@ -168,7 +150,6 @@ class HeroSlider {
   pause() {
     if (this.reduced || this.paused) return;
     this.paused = true;
-    this.root.classList.add('is-paused');
 
     if (this.timer) {
       clearTimeout(this.timer);
@@ -181,7 +162,6 @@ class HeroSlider {
   resume() {
     if (!this.paused) return;
     this.paused = false;
-    this.root.classList.remove('is-paused');
     if (!this.reduced) this.startTimer();
   }
 }

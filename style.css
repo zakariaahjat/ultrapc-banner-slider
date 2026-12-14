@@ -1,5 +1,5 @@
 /* =========================================================
-   UltraPC hero slider — 3 slide styles × 3 indicator designs
+   UltraPC hero slider — crossfade + hover dots
    ========================================================= */
 
 :root {
@@ -8,7 +8,6 @@
   --muted: #5b6573;
   --line: rgba(15, 19, 25, .09);
   --shadow: 0 22px 55px -24px rgba(15, 19, 25, .45);
-  --slide-interval: 5000ms;
   color-scheme: light;
   box-sizing: border-box;
 }
@@ -40,7 +39,7 @@ body {
 
 /* ---------- page header ---------- */
 
-.page-header { max-width: 800px; margin-bottom: clamp(36px, 6vw, 68px); }
+.page-header { max-width: 800px; margin-bottom: clamp(32px, 5vw, 52px); }
 
 .eyebrow {
   display: inline-flex;
@@ -76,44 +75,6 @@ body {
   color: var(--muted);
   font-size: clamp(.95rem, 1.4vw, 1.05rem);
   max-width: 66ch;
-}
-
-/* ---------- demo sections ---------- */
-
-.demo { margin-top: clamp(40px, 6vw, 64px); }
-.demo:first-of-type { margin-top: 0; }
-
-.demo__head {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  margin-bottom: 16px;
-}
-
-.demo__index {
-  flex: none;
-  margin-top: 2px;
-  padding: 2px 9px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: .75rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: .08em;
-  color: var(--muted);
-}
-
-.demo__copy h2 {
-  margin: 0 0 2px;
-  font-size: clamp(1.05rem, 2vw, 1.3rem);
-  letter-spacing: -.01em;
-}
-
-.demo__copy p {
-  margin: 0;
-  color: var(--muted);
-  font-size: .92rem;
-  max-width: 72ch;
 }
 
 /* ---------- slider shell ---------- */
@@ -157,7 +118,7 @@ body {
   -webkit-user-drag: none;
 }
 
-/* ---------- style 01 · crossfade ---------- */
+/* ---------- crossfade ---------- */
 
 .slider--fade .slider__track { display: grid; }
 
@@ -168,32 +129,6 @@ body {
 }
 
 .slider--fade .slide.is-active { opacity: 1; }
-
-/* ---------- style 02 · horizontal slide ---------- */
-
-.slider--slide .slider__track {
-  display: flex;
-  will-change: transform;
-  transition: transform .7s cubic-bezier(.65, 0, .35, 1);
-}
-
-.slider--slide .slide { flex: 0 0 100%; }
-
-/* ---------- style 03 · slow zoom ---------- */
-
-.slider--zoom .slider__track { display: grid; }
-
-.slider--zoom .slide {
-  grid-area: 1 / 1;
-  opacity: 0;
-  transform: scale(1.07);
-  transition: opacity .85s ease, transform 6s cubic-bezier(.2, .65, .25, 1);
-}
-
-.slider--zoom .slide.is-active {
-  opacity: 1;
-  transform: scale(1);
-}
 
 /* ---------- arrows ---------- */
 
@@ -237,7 +172,7 @@ body {
   .slider__nav { opacity: .65; }
 }
 
-/* ---------- shared indicator positioning ---------- */
+/* ---------- dots indicator ---------- */
 
 .indicator {
   position: absolute;
@@ -263,13 +198,6 @@ body {
     pointer-events: auto;
   }
 }
-
-@keyframes progress-fill {
-  from { transform: scaleX(0); }
-  to   { transform: scaleX(1); }
-}
-
-/* ---------- indicator 01 · dots pill ---------- */
 
 .indicator--dots {
   display: flex;
@@ -308,118 +236,6 @@ body {
   outline-offset: 1px;
 }
 
-/* ---------- indicator 02 · progress line ---------- */
-
-.indicator--line {
-  width: min(520px, 72%);
-  height: 20px;
-}
-
-.indicator__track {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  height: 3px;
-  margin-top: -1.5px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .28);
-  box-shadow: 0 1px 8px rgba(0, 0, 0, .4);
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.indicator__fill {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, rgba(255, 255, 255, .72), #fff);
-  transform: scaleX(0);
-  transform-origin: left center;
-  animation: progress-fill var(--slide-interval) linear forwards;
-}
-
-.indicator__hotspot {
-  position: absolute;
-  top: -10px;
-  bottom: -10px;
-  left: calc(var(--i) * 20%);
-  width: 20%;
-  padding: 0;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  cursor: pointer;
-}
-
-.indicator__hotspot:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: -4px;
-}
-
-/* ---------- indicator 03 · segmented bars ---------- */
-
-.indicator--bars {
-  display: flex;
-  gap: 7px;
-  width: min(520px, 72%);
-  padding: 9px 12px;
-  border-radius: 999px;
-  background: rgba(9, 12, 17, .5);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, .28);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.indicator__seg {
-  flex: 1 1 0;
-  padding: 5px 0;
-  border: 0;
-  border-radius: 4px;
-  background: none;
-  cursor: pointer;
-}
-
-.indicator__seg span {
-  position: relative;
-  display: block;
-  height: 3px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .28);
-  overflow: hidden;
-  transition: background .2s ease;
-}
-
-.indicator__seg:hover span { background: rgba(255, 255, 255, .45); }
-.indicator__seg.is-active span { background: rgba(255, 255, 255, .34); }
-
-.indicator__seg span::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: #fff;
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-
-.indicator__seg.is-active span::after {
-  animation: progress-fill var(--slide-interval) linear forwards;
-}
-
-.indicator__seg:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 5px;
-}
-
-/* ---------- paused state (hover / focus / hidden tab) ---------- */
-
-.slider.is-paused .indicator__fill,
-.slider.is-paused .indicator__seg.is-active span::after {
-  animation-play-state: paused;
-}
-
 /* ---------- footer ---------- */
 
 .page-footer {
@@ -439,9 +255,6 @@ body {
   .slider { --radius: 12px; }
   .indicator { bottom: 10px; }
   .indicator--dots { padding: 4px 7px; }
-  .indicator--line,
-  .indicator--bars { width: min(320px, 84%); }
-  .indicator--bars { gap: 5px; padding: 7px 10px; }
   .slider__nav { width: 34px; height: 34px; margin-top: -17px; }
   .slider__nav--prev { left: 8px; }
   .slider__nav--next { right: 8px; }
@@ -456,10 +269,4 @@ body {
   .indicator,
   .indicator__dot::after,
   .slider__nav { transition: none !important; }
-
-  .indicator__fill,
-  .indicator__seg span::after { animation: none !important; }
-
-  .indicator__fill { transform: scaleX(1); opacity: .55; }
-  .indicator__seg.is-active span { background: #fff; }
 }

@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>UltraPC hero slider — 3 styles</title>
-  <meta name="description" content="Three versions of the UltraPC banner hero: crossfade, horizontal slide and slow zoom, each with a different bottom indicator design.">
+  <title>UltraPC hero slider — crossfade</title>
+  <meta name="description" content="UltraPC banner hero with a soft crossfade transition and dots that appear on hover.">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -11,159 +11,51 @@
   <main class="page">
     <header class="page-header">
       <p class="eyebrow">UltraPC · Hero section</p>
-      <h1>One banner set, three slider styles &amp; three indicator designs.</h1>
-      <p>Slide controls stay hidden until you hover the banner, and autoplay pauses while you look. Use the arrows or swipe on touch. Every version autoplays every 5 seconds and respects reduced-motion preferences.</p>
+      <h1>Crossfade hero slider.</h1>
+      <p>Banners fade into each other every 5 seconds. Slide controls stay hidden until you hover, and autoplay pauses while you look. Use the arrows or swipe on touch.</p>
     </header>
 
-    <!-- ============ 01 · Crossfade + dots ============ -->
-    <section class="demo" aria-labelledby="demo-1-title">
-      <div class="demo__head">
-        <span class="demo__index">01</span>
-        <div class="demo__copy">
-          <h2 id="demo-1-title">Crossfade</h2>
-          <p>Banners melt into each other with a soft opacity transition. Indicator: classic dots inside a glass pill.</p>
-        </div>
-      </div>
-
-      <div class="slider slider--fade" data-slider data-transition="fade" aria-roledescription="carousel" aria-label="Crossfade banner slider">
-        <div class="slider__viewport">
-          <div class="slider__track">
-            <div class="slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 5">
-              <img src="images/slide1.webp" alt="Corsair new arrivals — Shop now" draggable="false">
-            </div>
-            <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true">
-              <img src="images/slide2.webp" alt="Logitech — Give the gift of play" draggable="false">
-            </div>
-            <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true">
-              <img src="images/slide3.webp" alt="Razer — Find all your favorites on promotion" draggable="false">
-            </div>
-            <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true">
-              <img src="images/slide4.webp" alt="XTRMlab XK27G20VCQ 27 inch curved just arrived" draggable="false">
-            </div>
-            <div class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true">
-              <img src="images/slide5.webp" alt="ULTRAPC و BMCI: كريدي بـ 0% فايدة" draggable="false">
-            </div>
+    <div class="slider slider--fade" data-slider aria-roledescription="carousel" aria-label="Crossfade banner slider">
+      <div class="slider__viewport">
+        <div class="slider__track">
+          <div class="slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 5">
+            <img src="images/slide1.webp" alt="Corsair new arrivals — Shop now" draggable="false">
+          </div>
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true">
+            <img src="images/slide2.webp" alt="Logitech — Give the gift of play" draggable="false">
+          </div>
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true">
+            <img src="images/slide3.webp" alt="Razer — Find all your favorites on promotion" draggable="false">
+          </div>
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true">
+            <img src="images/slide4.webp" alt="XTRMlab XK27G20VCQ 27 inch curved just arrived" draggable="false">
+          </div>
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true">
+            <img src="images/slide5.webp" alt="ULTRAPC و BMCI: كريدي بـ 0% فايدة" draggable="false">
           </div>
         </div>
-
-        <button type="button" class="slider__nav slider__nav--prev" aria-label="Previous banner">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
-        </button>
-        <button type="button" class="slider__nav slider__nav--next" aria-label="Next banner">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-        </button>
-
-        <div class="indicator indicator--dots" role="group" aria-label="Choose banner">
-          <button type="button" class="indicator__dot is-active" aria-label="Banner 1" aria-current="true"></button>
-          <button type="button" class="indicator__dot" aria-label="Banner 2"></button>
-          <button type="button" class="indicator__dot" aria-label="Banner 3"></button>
-          <button type="button" class="indicator__dot" aria-label="Banner 4"></button>
-          <button type="button" class="indicator__dot" aria-label="Banner 5"></button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 02 · Horizontal slide + progress line ============ -->
-    <section class="demo" aria-labelledby="demo-2-title">
-      <div class="demo__head">
-        <span class="demo__index">02</span>
-        <div class="demo__copy">
-          <h2 id="demo-2-title">Horizontal slide</h2>
-          <p>The whole track glides sideways like a carousel. Indicator: a single progress line that fills while each banner is on screen.</p>
-        </div>
       </div>
 
-      <div class="slider slider--slide" data-slider data-transition="slide" aria-roledescription="carousel" aria-label="Horizontal banner slider">
-        <div class="slider__viewport">
-          <div class="slider__track">
-            <div class="slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 5">
-              <img src="images/slide1.webp" alt="Corsair new arrivals — Shop now" draggable="false">
-            </div>
-            <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true">
-              <img src="images/slide2.webp" alt="Logitech — Give the gift of play" draggable="false">
-            </div>
-            <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true">
-              <img src="images/slide3.webp" alt="Razer — Find all your favorites on promotion" draggable="false">
-            </div>
-            <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true">
-              <img src="images/slide4.webp" alt="XTRMlab XK27G20VCQ 27 inch curved just arrived" draggable="false">
-            </div>
-            <div class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true">
-              <img src="images/slide5.webp" alt="ULTRAPC و BMCI: كريدي بـ 0% فايدة" draggable="false">
-            </div>
-          </div>
-        </div>
+      <button type="button" class="slider__nav slider__nav--prev" aria-label="Previous banner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <button type="button" class="slider__nav slider__nav--next" aria-label="Next banner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
 
-        <button type="button" class="slider__nav slider__nav--prev" aria-label="Previous banner">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
-        </button>
-        <button type="button" class="slider__nav slider__nav--next" aria-label="Next banner">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-        </button>
-
-        <div class="indicator indicator--line" role="group" aria-label="Choose banner">
-          <div class="indicator__track" aria-hidden="true"><span class="indicator__fill"></span></div>
-          <button type="button" class="indicator__hotspot is-active" style="--i:0" aria-label="Banner 1" aria-current="true"></button>
-          <button type="button" class="indicator__hotspot" style="--i:1" aria-label="Banner 2"></button>
-          <button type="button" class="indicator__hotspot" style="--i:2" aria-label="Banner 3"></button>
-          <button type="button" class="indicator__hotspot" style="--i:3" aria-label="Banner 4"></button>
-          <button type="button" class="indicator__hotspot" style="--i:4" aria-label="Banner 5"></button>
-        </div>
+      <div class="indicator indicator--dots" role="group" aria-label="Choose banner">
+        <button type="button" class="indicator__dot is-active" aria-label="Banner 1" aria-current="true"></button>
+        <button type="button" class="indicator__dot" aria-label="Banner 2"></button>
+        <button type="button" class="indicator__dot" aria-label="Banner 3"></button>
+        <button type="button" class="indicator__dot" aria-label="Banner 4"></button>
+        <button type="button" class="indicator__dot" aria-label="Banner 5"></button>
       </div>
-    </section>
-
-    <!-- ============ 03 · Slow zoom + segmented bars ============ -->
-    <section class="demo" aria-labelledby="demo-3-title">
-      <div class="demo__head">
-        <span class="demo__index">03</span>
-        <div class="demo__copy">
-          <h2 id="demo-3-title">Slow zoom</h2>
-          <p>Each banner gently scales up while the previous one fades away. Indicator: segmented bars that fill one by one.</p>
-        </div>
-      </div>
-
-      <div class="slider slider--zoom" data-slider data-transition="zoom" aria-roledescription="carousel" aria-label="Zoom banner slider">
-        <div class="slider__viewport">
-          <div class="slider__track">
-            <div class="slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 5">
-              <img src="images/slide1.webp" alt="Corsair new arrivals — Shop now" draggable="false">
-            </div>
-            <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true">
-              <img src="images/slide2.webp" alt="Logitech — Give the gift of play" draggable="false">
-            </div>
-            <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true">
-              <img src="images/slide3.webp" alt="Razer — Find all your favorites on promotion" draggable="false">
-            </div>
-            <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true">
-              <img src="images/slide4.webp" alt="XTRMlab XK27G20VCQ 27 inch curved just arrived" draggable="false">
-            </div>
-            <div class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true">
-              <img src="images/slide5.webp" alt="ULTRAPC و BMCI: كريدي بـ 0% فايدة" draggable="false">
-            </div>
-          </div>
-        </div>
-
-        <button type="button" class="slider__nav slider__nav--prev" aria-label="Previous banner">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
-        </button>
-        <button type="button" class="slider__nav slider__nav--next" aria-label="Next banner">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-        </button>
-
-        <div class="indicator indicator--bars" role="group" aria-label="Choose banner">
-          <button type="button" class="indicator__seg is-active" aria-label="Banner 1" aria-current="true"><span></span></button>
-          <button type="button" class="indicator__seg" aria-label="Banner 2"><span></span></button>
-          <button type="button" class="indicator__seg" aria-label="Banner 3"><span></span></button>
-          <button type="button" class="indicator__seg" aria-label="Banner 4"><span></span></button>
-          <button type="button" class="indicator__seg" aria-label="Banner 5"><span></span></button>
-        </div>
-      </div>
-    </section>
+    </div>
 
     <footer class="page-footer">
       <span>5 banners</span>
       <span>Controls appear on hover</span>
-      <span>5s autoplay</span>
+      <span>5s crossfade</span>
       <span>Arrows &amp; arrow keys</span>
       <span>Swipe on touch</span>
       <span>Reduced-motion friendly</span>
