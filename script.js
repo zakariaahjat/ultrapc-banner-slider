@@ -69,17 +69,6 @@ class HeroSlider {
       startY = null;
     });
 
-    // Touch devices have no hover: the first tap reveals the banners.
-    this.root.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'mouse') this.root.classList.add('is-revealed');
-    });
-
-    document.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'mouse' && !this.root.contains(e.target)) {
-        this.root.classList.remove('is-revealed');
-      }
-    });
-
     // Pause while the mouse is over the banner or focus is inside it.
     this.root.addEventListener('pointerenter', (e) => {
       if (e.pointerType === 'mouse') this.hold('hover');
